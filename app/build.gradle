@@ -1,0 +1,35 @@
+plugins {
+    id 'com.android.application'
+}
+
+def runNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+
+android {
+    namespace 'com.d4vidrg07.terminaldebolsillo'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.d4vidrg07.pocketterminal'
+        minSdk 26
+        targetSdk 35
+        versionCode runNumber
+        versionName "1.0.${runNumber}"
+    }
+
+    // El APK sale sin firmar. Lo firma GitHub Actions con una clave que solo está en los secretos del repositorio.
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
